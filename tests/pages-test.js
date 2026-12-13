@@ -257,7 +257,7 @@ const vis = (pg, sel) => pg.locator(sel + ':not([hidden])').count();
 
   /* ---- Homepage: poll, trivia, links ---- */
   for (const w of [1440, 1280]) {
-    const { ctx, pg } = await open(b, 'home.html', { width: w, height: 900 });
+    const { ctx, pg } = await open(b, 'index.html', { width: w, height: 900 });
     const hero = () => pg.evaluate(() => document.querySelector('.hero').offsetHeight);
     const h0 = await hero();
     ok((await pg.locator('#poll-opts input').count()) >= 2, 'home ' + w + ': the poll shows its choices');
@@ -289,14 +289,14 @@ const vis = (pg, sel) => pg.locator(sel + ':not([hidden])').count();
   }
 
   /* ---- No sideways scroll on a phone, on the pages without their own phone check ---- */
-  for (const u of ['browse.html', 'browse.html?cat=tv', 'about.html', 'home.html']) {
+  for (const u of ['browse.html', 'browse.html?cat=tv', 'about.html', 'index.html']) {
     const m = await open(b, u, { width: 390, height: 800 });
     ok(await noSideScroll(m.pg), u + ': no sideways scroll on a phone'); ok(!m.pg.errs.length, u + ' (phone): no page errors ' + m.pg.errs); await m.ctx.close();
   }
 
   /* ---- Every link the homepage and the footer point at exists ---- */
   {
-    const { ctx, pg } = await open(b, 'home.html');
+    const { ctx, pg } = await open(b, 'index.html');
     const hrefs = await pg.evaluate(() => [...new Set([...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')).filter((h) => h && !/^(https?:|mailto:|#|javascript:)/.test(h)).map((h) => h.split('#')[0].split('?')[0]).filter(Boolean))]);
     for (const h of hrefs) ok(fs.existsSync(path.join(ROOT, h)), 'home: link target exists: ' + h);
     await ctx.close();

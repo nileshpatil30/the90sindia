@@ -46,7 +46,7 @@ var CATEGORIES = [
 
 /* The tabs along the top, in order. href is a page of this site. */
 var NAV = [
-  { label: 'Home',      href: 'home.html',                 icon: 'home',      color: '#f6ee26', id: 'home' },
+  { label: 'Home',      href: 'index.html',                 icon: 'home',      color: '#f6ee26', id: 'home' },
   { label: 'Live TV',   href: 'tv.html',                   icon: 'livetv',    color: '#ff8a5c', id: 'live' },
   { label: 'TV Shows',  href: 'browse.html?cat=tv',        icon: 'tv',        color: '#4fd2ff', id: 'tv' },
   { label: 'Movies',    href: 'browse.html?cat=movies',    icon: 'movies',    color: '#ff6fd0', id: 'movies' },

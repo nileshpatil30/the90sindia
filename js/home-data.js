@@ -1,5 +1,5 @@
 /* ==========================================================================
-   90s REWIND TV — HOMEPAGE-ONLY CONTENT (home.html)
+   90s REWIND TV — HOMEPAGE-ONLY CONTENT (index.html)
    The video rows, tabs and ticker are NOT here any more: they come from the
    central content file js/content.js (through js/catalogue.js), so one edit shows
    up on the homepage, the category pages and in search.

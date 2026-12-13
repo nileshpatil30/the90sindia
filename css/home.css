@@ -1,5 +1,5 @@
 /* ==========================================================================
-   90s REWIND TV — HOMEPAGE (home.html)
+   90s REWIND TV — HOMEPAGE (index.html)
    Desktop-first, designed at 1440px. Static CSS, no build step.
    Fonts and art are local files in /assets (no external requests).
    ========================================================================== */
@@ -520,3 +520,6 @@ ul { list-style: none; }
 .stat-ext { background: var(--cyan); color: var(--ink); }
 .stat-soon { background: var(--ink); color: var(--yel2); }
 .card-img .stat, .gcard-img .stat { position: absolute; left: 5px; top: 5px; z-index: 2; }
+
+/* Targets for the old page's #links used by tv.html; takes no space in the layout. */
+.legacy-anchor { position: absolute; width: 0; height: 0; }

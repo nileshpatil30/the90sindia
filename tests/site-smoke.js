@@ -17,7 +17,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL: ' + m); 
     await pg.route('https://i.ytimg.com/**', (r) => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#557"/></svg>' }));
     await pg.route('https://www.youtube.com/iframe_api', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.YT={Player:function(id,o){var el=document.getElementById(id);var d=document.createElement("div");d.id=id;if(el&&el.parentNode)el.parentNode.replaceChild(d,el);this.mute=this.unMute=this.playVideo=this.pauseVideo=this.stopVideo=this.seekTo=this.cuePlaylist=this.loadVideoById=function(){};this.getPlayerState=function(){return 1};this.getCurrentTime=function(){return 0};this.getPlaylist=function(){return null};setTimeout(function(){o.events&&o.events.onReady&&o.events.onReady()},30)}};setTimeout(function(){window.onYouTubeIframeAPIReady&&window.onYouTubeIframeAPIReady()},10);' }));
     await pg.route('https://www.youtube-nocookie.com/**', (r) => r.fulfill({ contentType: 'text/html', body: '<body>player</body>' }));
-    await pg.goto(BASE + '/home.html', { waitUntil: 'load' });
+    await pg.goto(BASE + '/index.html', { waitUntil: 'load' });
     const w = vp.width + 'px: ';
     ok(await pg.locator('.tab').count() === 11, w + '11 tabs');
     ok(await pg.locator('.tab[aria-current=page]').count() === 1, w + 'one current tab');

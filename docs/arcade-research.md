@@ -3,7 +3,7 @@
 ## Phase A: project audit (nothing was changed)
 
 - **Stack:** static HTML, CSS and vanilla JS. No framework, no build step, no backend, no API keys.
-- **Existing Games section:** a row of 5 cards on `home.html` (Rewind Runner, Road Dash, Snake '97, Brick Smash, Space Dodge). Only Rewind Runner is playable (our own canvas game on `index.html#arcade`). The other four say "soon". The top nav "Games" tab points to `games.html`, which does not exist yet.
+- **Existing Games section:** a row of 5 cards on `index.html` (Rewind Runner, Road Dash, Snake '97, Brick Smash, Space Dodge). Only Rewind Runner is playable (our own canvas game on `index.html#arcade`). The other four say "soon". The top nav "Games" tab points to `games.html`, which does not exist yet.
 - **Reusable parts:** `js/site.js` (header, search drop-down, pop-up, cards), `js/catalogue.js` (search across everything), `css/home.css` (the whole look). The Arcade can reuse all of them.
 - **Live TV boundary (frozen):** `tv.html`, `css/tv.css`, `js/tv.js`, `js/tv-shows.js`, `js/tv-schedule.js`, `js/tv-library.js`, `js/tv-engine.js`, `js/tv-config.js`, `js/tv-episodes.js`, `js/tv-mahabharat.js`, `js/tv-ads.js`. The Arcade will not edit any of them. The 1,270 timetable checks still pass.
 

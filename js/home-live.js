@@ -1,5 +1,5 @@
 /* ==========================================================================
-   90s REWIND TV — THE HOMEPAGE TELEVISION (home.html)
+   90s REWIND TV — THE HOMEPAGE TELEVISION (index.html)
    The CRT is a separate frame image (assets/ui/crt.svg) with a transparent
    screen opening; YouTube's own player sits behind the opening. Nothing is ever
    drawn over the video. It plays the SAME fixed weekly timetables as the Live TV

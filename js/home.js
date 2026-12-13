@@ -1,5 +1,5 @@
 /* ==========================================================================
-   90s REWIND TV — HOMEPAGE BEHAVIOUR (home.html)
+   90s REWIND TV — HOMEPAGE BEHAVIOUR (index.html)
    Fills the card rows from the catalogue (js/catalogue.js, built from js/content.js),
    and wires the poll and trivia (js/engage.js), the discussions and the login note.
    The shared parts (header, tabs, ticker, search, pop-up player, toast, footer) are

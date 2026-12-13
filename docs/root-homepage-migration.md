@@ -1,4 +1,4 @@
-# Making `home.html` the domain homepage (plan, not yet done)
+# Making `home.html` the domain homepage (done on branch `chore/root-homepage`, tests not yet run)
 
 **Goal:** `https://the90sindia.com/` shows the new portal. The old single-page prototype is kept as `prototype.html`.
 A static host (Hostinger included) serves `index.html` at `/`, so the swap is two renames plus tidying. Do it at deployment, after the four PRs are merged (#1, #2, #3, #4, in that order).

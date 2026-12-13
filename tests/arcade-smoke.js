@@ -212,7 +212,7 @@ const SECTIONS = ['featured', 'racing', 'platform', 'action', 'arcade', 'puzzle'
 
     /* ---- homepage Games row ---- */
     const h = await setup(b, vp, false), hp = h.pg;
-    await hp.goto(BASE + '/home.html', { waitUntil: 'load' });
+    await hp.goto(BASE + '/index.html', { waitUntil: 'load' });
     ok(await hp.locator('#g-games > *').count() === 5, w + 'homepage Games row has 5 cards');
     ok((await hp.locator('#g-games > a').first().getAttribute('href')) === 'game.html?id=pac-man' && (await hp.locator('#g-games > a').first().locator('.stat').textContent()) === 'OFFICIAL SITE', w + 'first homepage game card: Pac-Man, with its status');
     ok((await hp.locator('#games .sec-h a').getAttribute('href')) === 'arcade.html', w + 'homepage "View All" opens the Arcade');

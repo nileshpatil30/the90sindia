@@ -58,7 +58,7 @@
   /* ---------------------------------------------------------------- header, tabs, bar, footer */
   function headerHTML() {
     return '<header class="hd" id="top"><div class="hd-in">' +
-      '<a class="hd-logo" href="home.html" aria-label="90s Rewind TV, home"><img src="assets/ui/logo.svg" alt="90s Rewind TV" width="280" height="219"></a>' +
+      '<a class="hd-logo" href="index.html" aria-label="90s Rewind TV, home"><img src="assets/ui/logo.svg" alt="90s Rewind TV" width="280" height="219"></a>' +
       '<p class="hd-tag">India\'s<br>90s Nostalgia<br>Hangout!</p>' +
       '<img class="hd-vhs" src="assets/ui/vhs.svg" alt="" width="118" height="84">' +
       '<p class="hd-banner">TV Shows • Movies • Ads • Games • Songs • Cricket • WWF<br>&amp; Everything 90s!</p>' +
