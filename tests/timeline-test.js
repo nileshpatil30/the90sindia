@@ -50,7 +50,7 @@ DATA_FILES.forEach(([f, lo, hi]) => {
   ok(!REAL.some((e) => e.reviewedBy === 'TEST FIXTURE'), 'real data: no test fixture leaked into a data file');
   const cat = new Set(window.Catalogue.items.map((i) => i.id));
   REAL.forEach((e) => (e.related || []).forEach((id) => ok(cat.has(id), 'real data: ' + e.id + ' relates to "' + id + '", which is not in the catalogue')));
-  console.log('info: ' + REAL.length + ' records in the data files, ' + REAL.filter((e) => e.published).length + ' published (launch state is 0 published until the owner approves events)');
+  console.log('info: ' + REAL.length + ' records in the data files, ' + REAL.filter((e) => e.published).length + ' published');
 }
 
 /* ================================================================ part 1b: the schema */
@@ -401,15 +401,10 @@ ok(errs(mk({ title: 'The first thing' })).length === 0, 'rule 9: a warning is no
   ok(T.stateUrl({ tab: 'today', y: 1996 }) === 'timeline.html' && T.stateUrl({ tab: 'year', y: 1992 }) === 'timeline.html?tab=year&y=1992', 'address: the shareable form');
 }
 
-/* ================================================================ part 1f: direct address only */
+/* ================================================================ part 1f: in the menu */
 {
-  const files = fs.readdirSync(ROOT).filter((f) => /\.html$/.test(f) && f !== 'timeline.html')
-    .concat(fs.readdirSync(path.join(ROOT, 'js')).filter((f) => !/^timeline/.test(f)).map((f) => 'js/' + f))
-    .concat(fs.readdirSync(path.join(ROOT, 'css')).filter((f) => !/^timeline/.test(f)).map((f) => 'css/' + f));
-  const linking = files.filter((f) => /timeline\.html|On This Day|timeline-core|timeline\.js/i.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
-  ok(!linking.length, 'direct address only: no existing page, script or style mentions the page (' + linking + ')');
-  ok(!(window.NAV || []).some((n) => /timeline/i.test(n.href + n.label + n.id)), 'direct address only: no navigation entry');
-  ok(!(window.TICKER || []).some((t) => /timeline/i.test(t.href + t.text)), 'direct address only: nothing in the ticker');
+  ok((window.NAV || []).some((n) => n.href === 'timeline.html' && n.id === 'timeline'), 'menu: there is an On This Day entry');
+  ok(!(window.TICKER || []).some((t) => /timeline/i.test(t.href + t.text)), 'menu: nothing in the ticker');
   const html = fs.readFileSync(path.join(ROOT, 'timeline.html'), 'utf8');
   ok(/<body data-page="timeline">/.test(html), 'the page opts in to the shared shell');
   ['css/timeline.css', 'js/timeline-core.js', 'js/timeline-data-1980s.js', 'js/timeline-data-1990s.js', 'js/timeline-data-2000s.js', 'js/timeline.js'].forEach((f) => ok(html.includes(f) && fs.existsSync(path.join(ROOT, f)), 'timeline.html loads ' + f));
@@ -454,10 +449,10 @@ const clipId = (window.Catalogue.items.find((i) => i.open && i.open.type === 'yt
   const b = await chromium.launch();
   const VPS = [{ width: 1440, height: 900 }, { width: 390, height: 800 }];
 
-  /* ---- launch state: the real, empty data ---- */
+  /* ---- the empty state: no events, whatever the data files hold ---- */
   for (const vp of VPS) {
     const w = 'launch ' + vp.width + 'px: ';
-    const { ctx, pg } = await open(b, 'timeline.html', { vp });
+    const { ctx, pg } = await open(b, 'timeline.html', { vp, events: [] });
     ok(/On This\s+Day/i.test(await text(pg, 'h1')), w + 'the heading is "On This Day"');
     ok((await text(pg, '.tl-notice')).includes('No events are published yet'), w + 'it says plainly that nothing is published yet');
     ok(await count(pg, '.tl-card') === 0, w + 'no event card is shown');
@@ -466,8 +461,8 @@ const clipId = (window.Catalogue.items.find((i) => i.open && i.open.type === 'yt
     await pg.click('[data-tab=year]');
     ok((await text(pg, '#tl-out')).includes('No events are published yet') && await count(pg, '#tl-rail') === 0 && await count(pg, '.tl-decades') === 0, w + 'By year says so too, with no empty rail or chips');
     ok(pg.url().endsWith('timeline.html?tab=year'), w + 'the address follows the tab (' + pg.url() + ')');
-    ok(await count(pg, '.tab[aria-current=page]') === 0, w + 'no main tab is marked current: the page is not part of the menu');
-    ok(await count(pg, '.tab') === 11, w + 'the main menu is unchanged (11 tabs)');
+    ok(await count(pg, '.tab[aria-current=page]') === 1, w + 'its menu tab is marked current');
+    ok(await count(pg, '.tab') === 12, w + 'the main menu has 12 tabs');
     ok(await noSideScroll(pg), w + 'no sideways scroll');
     ok(pg.errs.length === 0, w + 'no page errors ' + pg.errs);
     ok(pg.outside.length === 0, w + 'nothing outside localhost was contacted ' + pg.outside);

@@ -45,12 +45,12 @@ const SECTIONS = ['featured', 'racing', 'platform', 'action', 'arcade', 'puzzle'
     const G = data.games;
 
     /* ---- sections and cards ---- */
-    ok(await pg.locator('.tab').count() === 11 && (await pg.locator('.tab[aria-current=page]').getAttribute('href')) === 'arcade.html', w + 'Games tab is current and points to arcade.html');
+    ok(await pg.locator('.tab').count() === 12 && (await pg.locator('.tab[aria-current=page]').getAttribute('href')) === 'arcade.html', w + 'Games tab is current and points to arcade.html');
     ok((await pg.locator('h1').textContent()).replace(/\s+/g, ' ') === '90s Rewind Arcade', w + 'page title');
     ok((await pg.locator('.arc-tag').textContent()) === 'Your childhood games are back. Play them again!', w + 'tagline');
     const ids = await pg.locator('.arc-sec').evaluateAll((els) => els.map((e) => e.id.replace('s-', '')));
     ok(JSON.stringify(ids) === JSON.stringify(SECTIONS), w + 'the 10 sections in the brief order, got ' + ids.join(','));
-    ok((await titles(pg, '#s-all')).length === 40, w + 'All Games lists 40');
+    ok((await titles(pg, '#s-all')).length === 42, w + 'All Games lists 42');
     ok((await titles(pg, '#s-featured')).length === G.filter((g) => g.featured).length && (await titles(pg, '#s-featured'))[0] === 'Pac-Man', w + 'Featured Classics starts with Pac-Man');
     for (const gn of ['racing', 'platform', 'action', 'arcade', 'puzzle', 'sports']) ok((await titles(pg, '#s-' + gn)).length === G.filter((g) => g.genre === gn || (gn === 'x')).length, w + gn + ' section count');
     ok(await pg.locator('#s-recent .arc-empty').isVisible(), w + 'Recently Played says it is empty at first');
@@ -66,7 +66,7 @@ const SECTIONS = ['featured', 'racing', 'platform', 'action', 'arcade', 'puzzle'
     const soon = pg.locator('#s-racing .gcard[data-id=road-rash]');
     ok(await soon.locator('a.gbtn, button, a[target=_blank]').count() === 0 && (await soon.locator('.gsoon').textContent()) === 'Coming soon', w + 'Coming Soon card: no Play button, no outside link');
     ok(await pg.locator('.gcard.is-soon a[href^="http"]').count() === 0, w + 'no Coming Soon card links outside the site');
-    ok((await pg.locator('#f-status .fchip').allTextContents()).map((t) => t.replace(/\s+/g, ' ').trim()).join('|') === 'All 40|Playable Now 0|External Play 4|Coming Soon 36', w + 'status chips with counts');
+    ok((await pg.locator('#f-status .fchip').allTextContents()).map((t) => t.replace(/\s+/g, ' ').trim()).join('|') === 'All 42|Playable Now 0|External Play 6|Coming Soon 36', w + 'status chips with counts');
 
     /* ---- search ---- */
     const search = async (q) => { await pg.locator('#f-q').fill(q); return titles(pg, '#s-results'); };
@@ -100,14 +100,14 @@ const SECTIONS = ['featured', 'racing', 'platform', 'action', 'arcade', 'puzzle'
     for (const pr of ['1970s', '1980s', '1990s']) { await pg.locator('#f-period').selectOption(pr); ok(JSON.stringify(await got()) === JSON.stringify(expect({ period: pr })), w + 'period filter ' + pr); await reset(); }
     ok((await pg.locator('#f-period option').allTextContents()).join() === 'Any period,1970s,1980s,1990s', w + 'only periods that have games');
     await pg.locator('#f-status [data-status=official]').click();
-    ok(JSON.stringify(await got()) === JSON.stringify(expect({ status: 'official' })) && (await got()).length === 4, w + 'External Play shows the 4 official-site games');
+    ok(JSON.stringify(await got()) === JSON.stringify(expect({ status: 'official' })) && (await got()).length === 6, w + 'External Play shows the 6 official-site games');
     ok((await pg.locator('#f-status [data-status=official]').getAttribute('aria-pressed')) === 'true', w + 'the chip is pressed');
     await pg.locator('#f-status [data-status=soon]').click();
     ok((await got()).length === 36, w + 'Coming Soon shows 36');
     await pg.locator('#f-status [data-status=website]').click();
     ok((await got()).length === 0 && /No game can be played inside this site yet/.test(await pg.locator('#s-results').textContent()), w + 'Playable Now explains why it is empty');
     await pg.locator('[data-set-status=official]').click();
-    ok((await got()).length === 4, w + 'the empty-state link jumps to External Play');
+    ok((await got()).length === 6, w + 'the empty-state link jumps to External Play');
     await pg.locator('#f-genre').selectOption('puzzle');
     ok(JSON.stringify(await got()) === JSON.stringify(expect({ genre: 'puzzle', status: 'official' })), w + 'filters combine (puzzle + official = Tetris)');
     ok((await pg.url()).indexOf('genre=puzzle') > 0 && (await pg.url()).indexOf('status=official') > 0, w + 'filters are kept in the address');

@@ -44,5 +44,13 @@
     var cur = $('g-cats').querySelector('a[aria-current="true"]'); if (cur) cur.focus({ preventScroll: true });
   });
   draw();
+
+  // Pinterest's official board widget. The link stays as a fallback if the widget is blocked or offline.
+  var box = $('g-board-w');
+  if (window.PIN_BOARD && box) {
+    $('g-board').hidden = false;
+    var w = Math.min(box.clientWidth || 900, 1100);
+    S.pinBoard(box, w, 520, w < 500 ? 80 : 160);
+  }
   window.GalleryPage = { show: function (c) { cat = counts[c] ? c : ''; draw(); } };
 })();

@@ -19,7 +19,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL: ' + m); 
     await pg.route('https://www.youtube-nocookie.com/**', (r) => r.fulfill({ contentType: 'text/html', body: '<body>player</body>' }));
     await pg.goto(BASE + '/index.html', { waitUntil: 'load' });
     const w = vp.width + 'px: ';
-    ok(await pg.locator('.tab').count() === 11, w + '11 tabs');
+    ok(await pg.locator('.tab').count() === 12, w + '12 tabs');
     ok(await pg.locator('.tab[aria-current=page]').count() === 1, w + 'one current tab');
     ok(await pg.locator('#ticker a').count() >= 8, w + 'ticker items');
     for (const [id, n] of [['g-tv', 5], ['g-movies', 5], ['g-ads', 5], ['g-songs', 3], ['g-cricket', 2], ['g-wwf', 3]]) ok(await pg.locator('#' + id + ' > *').count() === n, w + id + ' has ' + n + ' cards');

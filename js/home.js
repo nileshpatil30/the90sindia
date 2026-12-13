@@ -59,6 +59,20 @@
   fill('gal', H.gallery, zoomLink('gal'));
   fill('g-walls', H.walls, zoomLink('walls'));
 
+  // The Pinterest board replaces the wallpapers once it has loaded; they stay if Pinterest is blocked.
+  const walls = $('g-walls');
+  if (window.PIN_BOARD && walls && window.Site) {
+    const box = walls.parentElement, over = document.createElement('div');
+    over.className = 'walls-board';
+    box.appendChild(over);
+    new MutationObserver((_, seen) => {
+      if (!over.querySelector('[data-pin-log]')) return;
+      box.classList.add('has-board');
+      seen.disconnect();
+    }).observe(over, { childList: true, subtree: true });
+    window.Site.pinBoard(over, box.clientWidth - 40, 250, 110);
+  }
+
   /* ---------- community + goodies ---------- */
   fill('comm', H.community, (c) => '<li><a href="' + esc(c.href) + '"><img src="' + icon(c.icon) + '" alt="" width="30" height="30"><span>' + esc(c.label) + '</span></a></li>');
   fill('goodies', H.goodies, (g) => '<li><a href="' + esc(g.href) + '"' + (g.soon ? ' data-soon="' + esc(g.label) + '"' : '') + '><img src="' + icon(g.icon) + '" alt="" width="56" height="56"><b>' + esc(g.label) + '</b><small>' + esc(g.sub) + '</small></a></li>');

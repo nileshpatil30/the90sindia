@@ -33,7 +33,7 @@ node tests/schedule-test.js                      # 1270 checks on the timetable 
 node tests/content-test.js                       # the content file, catalogue, search and add-content tool, no browser
 node tests/tv-smoke.js                           # Live TV in a headless browser, YouTube stubbed
 node tests/site-smoke.js                         # homepage shell: tabs, pop-up, picture zoom, search drop-down
-node tests/arcade-test.js                        # the Arcade catalogue rules (all 40 games, honest statuses, no suspicious links), no browser
+node tests/arcade-test.js                        # the Arcade catalogue rules (all 42 games, honest statuses, no suspicious links), no browser
 node tests/arcade-smoke.js                       # the Arcade in a headless browser: sections, search, every filter, game pages, embedded player
 ```
 
@@ -139,7 +139,7 @@ in search, and on the homepage row if it has `featured: true`.
   video itself), `show` (a show from the TV library), `href` (a page), `img` (a picture).
 - **Fields:** title, thumbnail (`thumb` = a video id; defaults to the video itself), video id,
   playlist id, category, description (`desc`), year, featured.
-- **TV shows and cartoons** are not listed in content.js: they are the 163 shows of the ALL SHOWS
+- **TV shows and cartoons** are not listed in content.js: they are the 180 shows of the ALL SHOWS
   player, picked up automatically. Entries with `show:` only choose which are featured.
 - **`js/catalogue.js`** merges content.js, the TV shows and the games into one searchable list.
   Pages read that, never the data files directly.
@@ -305,7 +305,7 @@ shows, never over a show or over YouTube's own ads. A network with no pack shows
 
 ### ALL SHOWS (on demand)
 
-Under the guide, every show we have (160 now), with filters by network and kind and a search
+Under the guide, every show we have (180 now), with filters by network and kind and a search
 box. A click opens it on its own player; Live TV pauses until it is closed. Episodes can be
 picked one by one. Ad recordings and idents are listed too.
 
@@ -425,7 +425,7 @@ actually ship in this repo.
 
 ## The Arcade (`arcade.html`, `game.html`)
 
-The 90s Rewind Arcade lists 40 classic games and says honestly where each can be played.
+The 90s Rewind Arcade lists 42 classic games and says honestly where each can be played.
 It hosts no game files: no ROMs, BIOS files, clones or remakes, and no links to ROM sites.
 
 **Three play modes** (the `status` of a game in `js/arcade-data.js`):
@@ -471,6 +471,9 @@ The Photo Wall currently renders color-block placeholders (see
 2. In `prototype.html`, find the `#photo-wall` section — there's an HTML
    comment there with the exact snippet shape and where to put it.
 3. Update `PINTEREST_BOARD_URL` in `js/config.js` to your real board URL.
+
+The homepage "Photos & Wallpapers" section and `gallery.html` show a public Pinterest board. Change or clear `PIN_BOARD` in
+`js/content.js`. It loads Pinterest's script, so those pages contact Pinterest.
 
 ## Polls and trivia (`js/poll-data.js`, `js/trivia-data.js`, `js/engage.js`)
 
