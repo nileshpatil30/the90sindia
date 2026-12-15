@@ -1,0 +1,5 @@
+Ruffle (https://ruffle.rs), a Flash Player emulator written in Rust.
+Version: nightly-2026-12-15, "web-selfhosted" package from
+https://github.com/ruffle-rs/ruffle/releases/tag/nightly-2026-12-15
+Licence: Apache-2.0 or MIT, at your option (see LICENSE_APACHE and LICENSE_MIT).
+These files are unmodified. To update, replace them with a newer self-hosted package.

@@ -18,6 +18,13 @@
   function statClass(g) { return g.status === 'website' ? 'web' : g.status === 'official' ? 'ext' : 'soon'; }
   function host(url) { try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
   function safeHttps(url) { try { var u = new URL(url); return u.protocol === 'https:' ? u.href : ''; } catch (e) { return ''; } }
+  // A Flash game file (.swf) we may play with Ruffle: one of our own files in assets/games/, or an https link.
+  function safeSwf(url) {
+    url = String(url || '');
+    if (/^assets\/games\/[\w\-./]+\.swf$/i.test(url) && url.indexOf('..') < 0) return url;
+    var h = safeHttps(url);
+    return /\.swf(\?|#|$)/i.test(h) ? h : '';
+  }
   function href(g) { return 'game.html?id=' + encodeURIComponent(g.id); }
   // playable first, then the order of the catalogue file
   function byStatus(a, b) { return rank[a.status] - rank[b.status] || G.indexOf(a) - G.indexOf(b); }
@@ -62,6 +69,6 @@
 
   window.ArcadeUI = {
     games: G, genres: GEN, status: ST, byId: byId, genreLabel: genreLabel, statusOf: statusOf, statClass: statClass,
-    host: host, safeHttps: safeHttps, href: href, byStatus: byStatus, card: card, playBtn: playBtn, recent: recent, recordPlay: recordPlay
+    host: host, safeHttps: safeHttps, safeSwf: safeSwf, href: href, byStatus: byStatus, card: card, playBtn: playBtn, recent: recent, recordPlay: recordPlay
   };
 })();

@@ -22,13 +22,28 @@
   if (!g) { notFound(); return; }
 
   var st = U.statusOf(g), host = U.host(g.sourceUrl), srcUrl = U.safeHttps(g.sourceUrl), embed = g.status === 'website' ? U.safeHttps(g.embedUrl) : '';
-  var mode = g.status === 'website' && embed ? 'website' : g.status === 'official' && srcUrl ? 'official' : 'soon';       // a broken entry falls back to the honest "soon"
+  var swf = g.status === 'website' ? U.safeSwf(g.swfUrl) : '';                  // a Flash game, played with Ruffle
+  var mode = g.status === 'website' && (embed || swf) ? 'website' : g.status === 'official' && srcUrl ? 'official' : 'soon';       // a broken entry falls back to the honest "soon"
   document.title = g.title + ' (' + g.yearLabel + ') — 90s Rewind Arcade';
   var meta = document.querySelector('meta[name=description]');
   if (meta) meta.setAttribute('content', g.title + ' (' + g.yearLabel + ', ' + g.platform + '): ' + (mode === 'official' ? 'play it on its official site.' : mode === 'website' ? 'play it right here.' : 'coming soon to the Arcade.'));
 
   /* ---------- the game screen ---------- */
   function screen() {
+    if (mode === 'website' && swf) {
+      return '<div class="screen flash" id="screen" style="aspect-ratio:' + esc(g.aspect || '4 / 3') + '">' +
+        '<div class="flash-host" id="flash-host"></div>' +
+        '<div class="flash-start" id="flash-start"><img class="screen-bg" src="' + esc(g.thumb) + '" alt="">' +
+        '<div class="ph-card"><span class="stat stat-web">PLAYS HERE</span><h2>' + esc(g.title) + '</h2>' +
+        '<p>Click to start. This Flash game runs right here in your browser.</p>' +
+        '<button class="btn btn-big" id="flash-go" type="button">▶ Click to play</button>' +
+        '<small>Flash is gone from browsers, so we use <a href="https://ruffle.rs" target="_blank" rel="noopener noreferrer">Ruffle</a>, a free player, to run it. Nothing is sent anywhere.</small></div></div>' +
+        '<div class="screen-load" id="screen-load" role="status" hidden><i class="spin" aria-hidden="true"></i><span>Loading ' + esc(g.title) + '…</span></div></div>' +
+        '<div class="gp-tools" id="gp-tools"><button class="btn" id="t-full" type="button">Fullscreen</button><button class="btn" id="t-restart" type="button">Restart</button>' +
+        (srcUrl ? '<a class="btn" href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">Open on ' + esc(host) + ' ↗</a>' : '') + '</div>' +
+        '<p class="gp-warn" id="screen-err" role="alert" hidden>This game could not start. Your browser may be too old for the player, or the game file did not load.' +
+        (srcUrl ? ' <a href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">Play it on ' + esc(host) + ' ↗</a>' : '') + '</p>';
+    }
     if (mode === 'website') {
       return '<div class="screen" id="screen" style="aspect-ratio:' + esc(g.aspect || '4 / 3') + '">' +
         '<div class="screen-load" id="screen-load" role="status"><i class="spin" aria-hidden="true"></i><span>Loading ' + esc(g.title) + '…</span></div>' +
@@ -72,7 +87,8 @@
     var t = [];
     if (g.controls) t.push('<p>' + esc(g.controls) + '</p>');
     else if (mode === 'soon') t.push('<p>Controls will be listed here once a playable version is available.</p>');
-    if (mode === 'website') t.push('<p>Click inside the game first so it can see your keyboard. Sound is the game’s own: the browser does not let us mute another site.</p>');
+    if (mode === 'website' && swf) t.push('<p>Press <b>Click to play</b>, then click inside the game once so it can see your keyboard. Use Fullscreen for a bigger screen.</p>');
+    else if (mode === 'website') t.push('<p>Click inside the game first so it can see your keyboard. Sound is the game’s own: the browser does not let us mute another site.</p>');
     if (mode === 'official') t.push('<p>The game’s own page lists its keyboard, touch or gamepad controls.</p>');
     t.push('<p class="hp-m"><b>Phone or tablet:</b> ' + esc(g.mobile) + '.</p>');
     return t.join('');
@@ -106,7 +122,37 @@
   });
 
   /* ---------- Mode A: the embedded game ---------- */
-  if (mode === 'website') {
+  /* ---------- Mode A2: a Flash game, played with Ruffle after a click ---------- */
+  if (mode === 'website' && swf) {
+    var host2 = $('flash-host'), startBox = $('flash-start'), loadBox = $('screen-load'), errBox = $('screen-err'), box2 = $('screen'), full2 = $('t-full');
+    var ruffleLoading = null;
+    var loadRuffle = function () {                         // the player (about 700 KB + the engine) loads only after the click
+      if (ruffleLoading) return ruffleLoading;
+      ruffleLoading = new Promise(function (ok, bad) {
+        window.RufflePlayer = window.RufflePlayer || {};
+        window.RufflePlayer.config = { publicPath: 'assets/ruffle/', autoplay: 'on', unmuteOverlay: 'hidden', splashScreen: false, letterbox: 'on', contextMenu: 'rightClickOnly', warnOnUnsupportedContent: false };
+        var s = document.createElement('script');
+        s.src = 'assets/ruffle/ruffle.js'; s.onload = ok; s.onerror = function () { ruffleLoading = null; bad(new Error('player')); };
+        document.head.appendChild(s);
+      });
+      return ruffleLoading;
+    };
+    var play2 = function () {
+      errBox.hidden = true; startBox.hidden = true; loadBox.hidden = false; host2.innerHTML = '';
+      loadRuffle().then(function () {
+        var player = window.RufflePlayer.newest().createPlayer();
+        player.style.width = '100%'; player.style.height = '100%';
+        host2.appendChild(player);
+        return player.ruffle().load({ url: swf });
+      }).then(function () { loadBox.hidden = true; U.recordPlay(g.id); })
+        .catch(function () { loadBox.hidden = true; host2.innerHTML = ''; startBox.hidden = false; errBox.hidden = false; });
+    };
+    $('flash-go').addEventListener('click', play2);
+    $('t-restart').addEventListener('click', play2);
+    if (!(document.fullscreenEnabled && box2.requestFullscreen)) full2.hidden = true;
+    full2.addEventListener('click', function () { if (document.fullscreenElement) document.exitFullscreen(); else box2.requestFullscreen(); });
+    document.addEventListener('fullscreenchange', function () { full2.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen'; });
+  } else if (mode === 'website') {
     var frame = $('game-frame'), load = $('screen-load'), err = $('screen-err'), timer = 0;
     var start = function () {
       load.hidden = false; err.hidden = true; clearTimeout(timer);
