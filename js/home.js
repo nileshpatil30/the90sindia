@@ -1,5 +1,5 @@
 /* ==========================================================================
-   90s REWIND TV — HOMEPAGE BEHAVIOUR (home.html)
+   90s REWIND TV — HOMEPAGE BEHAVIOUR (index.html)
    Fills the card rows from the catalogue (js/catalogue.js, built from js/content.js),
    and wires the poll and trivia (js/engage.js), the discussions and the login note.
    The shared parts (header, tabs, ticker, search, pop-up player, toast, footer) are
@@ -58,6 +58,20 @@
   const zoomLink = (group) => (g) => '<a href="' + esc(g.src) + '" data-zoom data-group="' + group + '" data-src="' + esc(g.src) + '" data-alt="' + esc(g.alt) + '" aria-label="' + esc(g.alt) + '"><img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '" loading="lazy"></a>';
   fill('gal', H.gallery, zoomLink('gal'));
   fill('g-walls', H.walls, zoomLink('walls'));
+
+  // The Pinterest board replaces the wallpapers once it has loaded; they stay if Pinterest is blocked.
+  const walls = $('g-walls');
+  if (window.PIN_BOARD && walls && window.Site) {
+    const box = walls.parentElement, over = document.createElement('div');
+    over.className = 'walls-board';
+    box.appendChild(over);
+    new MutationObserver((_, seen) => {
+      if (!over.querySelector('[data-pin-log]')) return;
+      box.classList.add('has-board');
+      seen.disconnect();
+    }).observe(over, { childList: true, subtree: true });
+    window.Site.pinBoard(over, box.clientWidth - 40, 250, 110);
+  }
 
   /* ---------- community + goodies ---------- */
   fill('comm', H.community, (c) => '<li><a href="' + esc(c.href) + '"><img src="' + icon(c.icon) + '" alt="" width="30" height="30"><span>' + esc(c.label) + '</span></a></li>');

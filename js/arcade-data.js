@@ -61,7 +61,7 @@ var N_OFFICIAL = 'Official page of the rights holder (or its authorised partner)
 
 var ARCADE_RAW = [
   /* ---------------------------------------------------------------- RACING */
-  { id: 'road-rash', title: 'Road Rash', year: 1991, publisher: 'Electronic Arts', platform: 'Sega Genesis / Mega Drive', genre: 'racing', featured: 5, popular: 6,
+  { id: 'road-rash', title: 'Road Rash', year: 1991, publisher: 'Electronic Arts', platform: 'Sega Genesis / Mega Drive', genre: 'racing', featured: 6, popular: 6,
     description: 'Race motorbikes down the highway, punching and kicking rival riders (and dodging the police) on the way to the finish.', notes: N_ROADRASH },
   { id: 'road-rash-2', title: 'Road Rash II', year: 1992, publisher: 'Electronic Arts', platform: 'Sega Genesis / Mega Drive', genre: 'racing',
     description: 'The bigger, faster follow-up: new tracks, tougher rivals and more ways to knock them off their bikes.', notes: N_ROADRASH },
@@ -79,11 +79,11 @@ var ARCADE_RAW = [
     description: 'A top-down racer: weave through the traffic and keep an eye on the fuel gauge.' },
 
   /* ---------------------------------------------------------------- PLATFORM */
-  { id: 'super-mario-bros', title: 'Super Mario Bros.', year: 1985, publisher: 'Nintendo', platform: 'NES / Famicom', genre: 'platform', featured: 6, popular: 2,
+  { id: 'super-mario-bros', title: 'Super Mario Bros.', year: 1985, publisher: 'Nintendo', platform: 'NES / Famicom', genre: 'platform', featured: 7, popular: 2,
     description: 'The platformer that defined the genre: run, jump and stomp your way through the Mushroom Kingdom.', notes: N_MARIO },
   { id: 'super-mario-bros-3', title: 'Super Mario Bros. 3', year: 1988, publisher: 'Nintendo', platform: 'NES / Famicom', genre: 'platform',
     description: 'Bigger worlds, power-up suits and a map to explore: many fans’ favourite 8-bit Mario.', notes: N_MARIO },
-  { id: 'sonic-the-hedgehog', title: 'Sonic the Hedgehog', year: 1991, publisher: 'Sega', platform: 'Sega Genesis / Mega Drive', genre: 'platform', featured: 7, popular: 4,
+  { id: 'sonic-the-hedgehog', title: 'Sonic the Hedgehog', year: 1991, publisher: 'Sega', platform: 'Sega Genesis / Mega Drive', genre: 'platform', featured: 8, popular: 4,
     description: 'Speed through loops and springs collecting rings in Sega’s answer to Mario.', notes: N_SEGA },
   { id: 'sonic-the-hedgehog-2', title: 'Sonic the Hedgehog 2', year: 1992, publisher: 'Sega', platform: 'Sega Genesis / Mega Drive', genre: 'platform',
     description: 'Sonic is joined by Tails, with new zones and the spin dash.', notes: N_SEGA },
@@ -102,7 +102,7 @@ var ARCADE_RAW = [
     description: 'Scrooge McDuck pogo-hops across the world hunting treasure in this NES hit.' },
 
   /* ---------------------------------------------------------------- ACTION & FIGHTING */
-  { id: 'contra', title: 'Contra', year: 1987, publisher: 'Konami', platform: 'Arcade', genre: 'action', featured: 8, popular: 7,
+  { id: 'contra', title: 'Contra', year: 1987, publisher: 'Konami', platform: 'Arcade', genre: 'action', featured: 9, popular: 7,
     description: 'Two-player run-and-gun: grab the spread gun and fight through the alien base.' },
   { id: 'super-contra', title: 'Super Contra', year: 1988, publisher: 'Konami', platform: 'Arcade', genre: 'action',
     description: 'Konami’s arcade sequel: more shooting, bigger bosses.' },
@@ -110,6 +110,20 @@ var ARCADE_RAW = [
     description: 'The brawler that started the craze: fight through the streets, ideally with a friend.' },
   { id: 'streets-of-rage', title: 'Streets of Rage', year: 1991, publisher: 'Sega', platform: 'Sega Genesis / Mega Drive', genre: 'action',
     description: 'Three ex-cops clean up the city in Sega’s beat ’em up, famous for its soundtrack.', notes: N_SEGA },
+  { id: 'ghosts-n-goblins', title: "Ghosts 'n Goblins", year: 1985, publisher: 'Capcom', platform: 'Arcade', genre: 'action', featured: 5,
+    description: 'Sir Arthur battles zombies and demons to rescue the princess in this famously tough classic.',
+    status: 'official', sourceName: 'Capcom Town (Capcom)', sourceUrl: 'https://captown.capcom.com/en/classic_games/2', embedUrl: '', repoUrl: '',
+    licence: 'Proprietary, closed source (Capcom)', contentRights: 'Owned by Capcom. Played on Capcom Town under its Terms; we link to it and copy nothing.', embedding: 'Not permitted: link to the official page only',
+    commercialUse: 'No: Capcom Town’s Terms prohibit commercial acts without Capcom’s approval', rom: 'No ROM from us: Capcom runs its own licensed copy',
+    mobile: 'On-screen controls offered by Capcom Town; not tested here', controls: 'Keyboard, controller or on-screen buttons. The official page lists them.',
+    verified: '2026-12-13', notes: N_OFFICIAL + ' This is the home console version. The official page loaded on 13 December 2026; the game was not played, as that needs Capcom Town’s Terms accepted. The line-up there rotates, so it can be withdrawn.' },
+  { id: 'super-street-fighter-ii', title: "Super Street Fighter II: The New Challengers", year: 1993, publisher: 'Capcom', platform: 'Arcade', genre: 'action',
+    description: 'The Street Fighter II upgrade that added four new fighters to the line-up.',
+    status: 'official', sourceName: 'Capcom Town (Capcom)', sourceUrl: 'https://captown.capcom.com/en/classic_games/31', embedUrl: '', repoUrl: '',
+    licence: 'Proprietary, closed source (Capcom)', contentRights: 'Owned by Capcom. Played on Capcom Town under its Terms; we link to it and copy nothing.', embedding: 'Not permitted: link to the official page only',
+    commercialUse: 'No: Capcom Town’s Terms prohibit commercial acts without Capcom’s approval', rom: 'No ROM from us: Capcom runs its own licensed copy',
+    mobile: 'On-screen controls offered by Capcom Town; not tested here', controls: 'Keyboard, controller or on-screen buttons. The official page lists them.',
+    verified: '2026-12-13', notes: N_OFFICIAL + ' This is the home console version of the 1993 arcade game. The official page loaded on 13 December 2026; the game was not played, as that needs Capcom Town’s Terms accepted. The line-up there rotates, so it can be withdrawn.' },
   { id: 'street-fighter-ii', title: 'Street Fighter II: The World Warrior', year: 1991, publisher: 'Capcom', platform: 'Arcade', genre: 'action', featured: 4, popular: 5,
     description: 'The one-on-one fighter that launched the 90s arcade craze: pick a warrior and take on the world.',
     status: 'official', sourceName: 'Capcom Town (Capcom)', sourceUrl: 'https://captown.capcom.com/en/classic_games/23', embedUrl: '', repoUrl: '',

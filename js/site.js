@@ -58,7 +58,7 @@
   /* ---------------------------------------------------------------- header, tabs, bar, footer */
   function headerHTML() {
     return '<header class="hd" id="top"><div class="hd-in">' +
-      '<a class="hd-logo" href="home.html" aria-label="90s Rewind TV, home"><img src="assets/ui/logo.svg" alt="90s Rewind TV" width="280" height="219"></a>' +
+      '<a class="hd-logo" href="index.html" aria-label="90s Rewind TV, home"><img src="assets/ui/logo.svg" alt="90s Rewind TV" width="280" height="219"></a>' +
       '<p class="hd-tag">India\'s<br>90s Nostalgia<br>Hangout!</p>' +
       '<img class="hd-vhs" src="assets/ui/vhs.svg" alt="" width="118" height="84">' +
       '<p class="hd-banner">TV Shows • Movies • Ads • Games • Songs • Cricket • WWF<br>&amp; Everything 90s!</p>' +
@@ -334,7 +334,15 @@
   if (D.body) mountTop();
   ready(function () { if (!$('tabs')) mountTop(); mountBottom(); D.dispatchEvent(new CustomEvent('site:ready')); });
 
+  // Pinterest's official board widget inside `box`. The link inside stays as a fallback if it is blocked.
+  function pinBoard(box, width, height, thumb) {
+    box.innerHTML = '<a data-pin-do="embedBoard" data-pin-board-width="' + width + '" data-pin-scale-height="' + height + '" data-pin-scale-width="' + thumb + '" href="' + esc(window.PIN_BOARD) + '">See the board on Pinterest</a>';
+    var js = D.createElement('script'); js.async = true; js.src = 'https://assets.pinterest.com/js/pinit.js';
+    D.body.appendChild(js);
+  }
+
   window.Site = {
+    pinBoard: pinBoard,
     $: $, esc: esc, store: store, icon: icon, qs: QS, page: PAGE, toast: toast, pic: pic, ready: ready,
     card: card, wide: wide, open: open, showHref: showHref, subOf: subOf,
     openVideo: openVideo, openPlaylist: openPlaylist, openImage: openImage, closeModal: closeModal

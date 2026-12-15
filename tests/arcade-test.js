@@ -27,7 +27,7 @@ const FIELDS = ['id', 'title', 'year', 'publisher', 'platform', 'genre', 'descri
   'licence', 'contentRights', 'embedding', 'commercialUse', 'rom', 'mobile', 'notes', 'verified'];
 
 const G = ARCADE_GAMES, genres = ARCADE_GENRES.map((g) => g.id);
-ok(G.length === 40, '40 games, got ' + G.length);
+ok(G.length === 42, '42 games, got ' + G.length);
 ok(new Set(G.map((g) => g.id)).size === G.length, 'ids are unique');
 ok(new Set(G.map((g) => g.title)).size === G.length, 'titles are unique');
 TARGETS.forEach((t) => ok(G.some((g) => g.title.toLowerCase().indexOf(t.toLowerCase()) === 0), 'target game is listed: ' + t));

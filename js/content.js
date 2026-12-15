@@ -46,7 +46,7 @@ var CATEGORIES = [
 
 /* The tabs along the top, in order. href is a page of this site. */
 var NAV = [
-  { label: 'Home',      href: 'home.html',                 icon: 'home',      color: '#f6ee26', id: 'home' },
+  { label: 'Home',      href: 'index.html',                 icon: 'home',      color: '#f6ee26', id: 'home' },
   { label: 'Live TV',   href: 'tv.html',                   icon: 'livetv',    color: '#ff8a5c', id: 'live' },
   { label: 'TV Shows',  href: 'browse.html?cat=tv',        icon: 'tv',        color: '#4fd2ff', id: 'tv' },
   { label: 'Movies',    href: 'browse.html?cat=movies',    icon: 'movies',    color: '#ff6fd0', id: 'movies' },
@@ -56,6 +56,7 @@ var NAV = [
   { label: 'Cricket',   href: 'browse.html?cat=cricket',   icon: 'cricket',   color: '#ffa31a', id: 'cricket' },
   { label: 'WWF',       href: 'browse.html?cat=wwf',       icon: 'wwf',       color: '#ff74cf', id: 'wwf' },
   { label: 'Photos',    href: 'gallery.html',              icon: 'photos',    color: '#6fd8ff', id: 'photos' },
+  { label: 'On This Day', href: 'timeline.html',          icon: 'g-sched',   color: '#8ff0c8', id: 'timeline' },
   { label: 'Community', href: 'community.html',            icon: 'community', color: '#ff7ed3', id: 'community' }
 ];
 
@@ -72,6 +73,9 @@ var TICKER = [
 ];
 
 /* Site-wide settings. Change contact details here; the footer and the About page read them. */
+/* Public Pinterest board, shown with Pinterest's own widget on the homepage and the gallery page. '' hides it. */
+var PIN_BOARD = 'https://www.pinterest.com/nileshpatil30/90s/';
+
 var SITE = {
   name: '90s Rewind TV',
   contact: { github: 'https://github.com/nileshpatil30/the90sindia/issues/new', email: '' },      // email: '' = not shown
@@ -171,5 +175,5 @@ var CONTENT = [
     desc: 'A patriotic song from Doordarshan’s own archive.' }
 ];
 
-if (typeof window !== 'undefined') { window.CATEGORIES = CATEGORIES; window.NAV = NAV; window.TICKER = TICKER; window.CONTENT = CONTENT; window.SITE = SITE; }
+if (typeof window !== 'undefined') { window.CATEGORIES = CATEGORIES; window.NAV = NAV; window.TICKER = TICKER; window.CONTENT = CONTENT; window.SITE = SITE; window.PIN_BOARD = PIN_BOARD; }
 if (typeof module !== 'undefined' && module.exports) { module.exports = { CATEGORIES: CATEGORIES, NAV: NAV, TICKER: TICKER, CONTENT: CONTENT, SITE: SITE }; }

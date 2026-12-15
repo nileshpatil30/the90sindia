@@ -19,9 +19,9 @@ then open one of these in a browser:
 
 | URL | What it is |
 |---|---|
-| `http://localhost:8123/home.html` | **90s Rewind TV homepage** (the new portal, Phase 1) |
+| `http://localhost:8123/index.html` | **90s Rewind TV homepage** (the new portal, Phase 1) |
 | `http://localhost:8123/tv.html` | Live TV: 11 networks, 1984 to 2007, weekly timetables, ALL SHOWS |
-| `http://localhost:8123/index.html` | The original single-page site (unchanged) |
+| `http://localhost:8123/prototype.html` | The original single-page site (kept, not indexed by search engines) |
 
 Needs internet only for YouTube (the TV player and card thumbnails). Fonts and
 all artwork are local files in `assets/`, so the page loads nothing else from outside.
@@ -33,14 +33,14 @@ node tests/schedule-test.js                      # 1270 checks on the timetable 
 node tests/content-test.js                       # the content file, catalogue, search and add-content tool, no browser
 node tests/tv-smoke.js                           # Live TV in a headless browser, YouTube stubbed
 node tests/site-smoke.js                         # homepage shell: tabs, pop-up, picture zoom, search drop-down
-node tests/arcade-test.js                        # the Arcade catalogue rules (all 40 games, honest statuses, no suspicious links), no browser
+node tests/arcade-test.js                        # the Arcade catalogue rules (all 42 games, honest statuses, no suspicious links), no browser
 node tests/arcade-smoke.js                       # the Arcade in a headless browser: sections, search, every filter, game pages, embedded player
 ```
 
 ## File structure
 
 ```
-home.html            Homepage (markup only; the rows are filled in from js/content.js via js/catalogue.js)
+index.html           Homepage (markup only; the rows are filled in from js/content.js via js/catalogue.js)
 css/home.css         Homepage styling (desktop-first at 1440; breakpoints 1260 / 1100 / 760)
 js/content.js        THE CONTENT FILE: categories, tabs, ticker and every video (see below)
 js/catalogue.js      Merges content.js + the TV shows + games into one searchable catalogue
@@ -88,11 +88,11 @@ js/tv.js             Live TV player and guide
 js/tv-shows.js       ALL SHOWS: on-demand player, filters, deep links
 tests/               schedule-test.js, tv-smoke.js, content-test.js, site-smoke.js, arcade-test.js, arcade-smoke.js, pages-test.js
 
-index.html           The original page (css/style.css, js/config.js, js/app.js)
+prototype.html       The original page (css/style.css, js/config.js, js/app.js)
 README.md            This file
 ```
 
-## The homepage (`home.html`)
+## The homepage (`index.html`)
 
 A dense 1999 to 2003 style portal: cream page, purple section headers, lime ticker
 bar, orange CRT with ON AIR and UP NEXT, Browse tiles, and rows of cards. Plain
@@ -139,7 +139,7 @@ in search, and on the homepage row if it has `featured: true`.
   video itself), `show` (a show from the TV library), `href` (a page), `img` (a picture).
 - **Fields:** title, thumbnail (`thumb` = a video id; defaults to the video itself), video id,
   playlist id, category, description (`desc`), year, featured.
-- **TV shows and cartoons** are not listed in content.js: they are the 163 shows of the ALL SHOWS
+- **TV shows and cartoons** are not listed in content.js: they are the 180 shows of the ALL SHOWS
   player, picked up automatically. Entries with `show:` only choose which are featured.
 - **`js/catalogue.js`** merges content.js, the TV shows and the games into one searchable list.
   Pages read that, never the data files directly.
@@ -161,10 +161,10 @@ videos that cannot be embedded. **No API key is needed.** If you want descriptio
 If a video is taken down, the card still shows with a plain colour block, and YouTube's
 own player shows its own "unavailable" message. Nothing breaks.
 
-## The original page (`index.html`): add content in `js/config.js`
+## The original page (`prototype.html`): add content in `js/config.js`
 
 Every card, row and tab on the page is generated from arrays at the top of
-[`js/config.js`](js/config.js). You never need to touch `index.html` or
+[`js/config.js`](js/config.js). You never need to touch `prototype.html` or
 `css/style.css` to add a channel, show, track, or sports card.
 
 ### Add a channel
@@ -305,7 +305,7 @@ shows, never over a show or over YouTube's own ads. A network with no pack shows
 
 ### ALL SHOWS (on demand)
 
-Under the guide, every show we have (160 now), with filters by network and kind and a search
+Under the guide, every show we have (180 now), with filters by network and kind and a search
 box. A click opens it on its own player; Live TV pauses until it is closed. Episodes can be
 picked one by one. Ad recordings and idents are listed too.
 
@@ -425,7 +425,7 @@ actually ship in this repo.
 
 ## The Arcade (`arcade.html`, `game.html`)
 
-The 90s Rewind Arcade lists 40 classic games and says honestly where each can be played.
+The 90s Rewind Arcade lists 42 classic games and says honestly where each can be played.
 It hosts no game files: no ROMs, BIOS files, clones or remakes, and no links to ROM sites.
 
 **Three play modes** (the `status` of a game in `js/arcade-data.js`):
@@ -453,7 +453,7 @@ The four permissions are kept apart on every game page: **A** software licence, 
 Thumbnails are our own neutral art (`assets/arcade/`, one per genre), not publisher artwork, because we hold no artwork rights.
 Recently Played is kept in this browser's `localStorage` only. "Popular Games" is an editorial list (`popular` rank), not visit counts.
 
-## The old prototype's game (`index.html`)
+## The old prototype's game (`prototype.html`)
 
 The old prototype page has an **original HTML5 `<canvas>` dodge-the-obstacle
 runner**, written from scratch in `js/app.js` (see `initArcade()`). It uses
@@ -468,9 +468,12 @@ The Photo Wall currently renders color-block placeholders (see
 
 1. In Pinterest, open your board → **"..."** menu → **Embed** → **Board
    widget** → copy the snippet it gives you.
-2. In `index.html`, find the `#photo-wall` section — there's an HTML
+2. In `prototype.html`, find the `#photo-wall` section — there's an HTML
    comment there with the exact snippet shape and where to put it.
 3. Update `PINTEREST_BOARD_URL` in `js/config.js` to your real board URL.
+
+The homepage "Photos & Wallpapers" section and `gallery.html` show a public Pinterest board. Change or clear `PIN_BOARD` in
+`js/content.js`. It loads Pinterest's script, so those pages contact Pinterest.
 
 ## Polls and trivia (`js/poll-data.js`, `js/trivia-data.js`, `js/engage.js`)
 
@@ -514,7 +517,7 @@ chat, with no custom backend required:
 - **Disqus**: create a site at disqus.com and paste their universal embed
   `<script>` snippet.
 
-Swap the `.adda-card` in the `#adda` section of `index.html` for whichever
+Swap the `.adda-card` in the `#adda` section of `prototype.html` for whichever
 you pick.
 
 ## Deploying to Hostinger (or any static host)
@@ -525,7 +528,7 @@ No build step — just upload the files:
 2. Open **`public_html`** (or the subfolder for your domain, if this site
    lives on a subdomain/addon domain).
 3. Upload everything **inside** the `the90sindia` folder — `index.html`,
-   `home.html`, `tv.html`, `css/`, `js/`, `assets/` — so that `index.html` sits
+   `prototype.html`, `tv.html`, `css/`, `js/`, `assets/` — so that `index.html` sits
    directly in `public_html`, not nested inside another folder.
 4. Visit your domain. That's it — no install, no dependencies, no database.
 

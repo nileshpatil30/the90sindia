@@ -3,7 +3,7 @@
    ==========================================================================
    THIS IS THE ONLY FILE YOU SHOULD NEED TO EDIT TO ADD OR CHANGE CONTENT.
    Channels, shows, tracks, sports cards, the poll and the ticker text all
-   live in the arrays/objects below. index.html, css/style.css and js/app.js
+   live in the arrays/objects below. prototype.html, css/style.css and js/app.js
    read from this file and render the page automatically — you never need
    to touch HTML or CSS to add a new channel, show, song, or sports card.
 
@@ -262,7 +262,7 @@ const POLL = {
 /* ------------------------------------------------------------------------
    PHOTO WALL — Pinterest board embed URL. Replace with your real board.
    Get it from: your Pinterest board → "..." menu → Copy link.
-   See the HTML comment inside the #photo-wall section in index.html for
+   See the HTML comment inside the #photo-wall section in prototype.html for
    the official Pinterest widget embed snippet to drop in once you have one.
    ------------------------------------------------------------------------ */
 const PINTEREST_BOARD_URL = "https://www.pinterest.com/your-username/90s-india/";
