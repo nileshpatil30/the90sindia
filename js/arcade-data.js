@@ -19,6 +19,9 @@
      embedding (C: embedding permission; start the text with "Permitted" only when the owner has said so, and name the evidence),
      commercialUse (D: commercial-use permission),
      aspect (optional, e.g. '4 / 3': the game screen shape, for games with status 'website'),
+     swfUrl (optional, a FLASH game for status 'website' instead of embedUrl: 'assets/games/name.swf' or an https link
+             to a .swf. The visitor clicks "Click to play" and it runs here with Ruffle (assets/ruffle/). Only add a
+             game whose owner has given permission, and say so in the embedding field),
      rom (does it need a ROM or proprietary file?), mobile, controls, notes (what was checked),
      verified (date last checked), featured (1.. = order in Featured Classics), popular (1.. = order in Popular Games)
 

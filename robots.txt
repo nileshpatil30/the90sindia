@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nileshpatil30.github.io/the90sindia/sitemap.xml

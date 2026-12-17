@@ -79,7 +79,7 @@ var PIN_BOARD = 'https://www.pinterest.com/nileshpatil30/90s/';
 var SITE = {
   name: '90s Rewind TV',
   contact: { github: 'https://github.com/nileshpatil30/the90sindia/issues/new', email: '' },      // email: '' = not shown
-  pages: { about: 'about.html#about', submit: 'about.html#submit', guidelines: 'about.html#guidelines', contact: 'about.html#contact' }
+  pages: { about: 'about.html#about', submit: 'about.html#submit', guidelines: 'about.html#guidelines', contact: 'about.html#contact', privacy: 'privacy.html' }
 };
 
 var CONTENT = [

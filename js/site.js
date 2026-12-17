@@ -89,7 +89,7 @@
       '<div class="ft-art ft-art-l"><img class="ft-cass" src="assets/ui/cassette.svg" alt="" width="216" height="147"><img class="ft-ear" src="assets/ui/earbuds.svg" alt="" width="86" height="76"></div>' +
       '<div class="ft-mid"><img class="ft-word" src="assets/ui/wordmark.svg" alt="90s Rewind TV" height="66">' +
       '<p class="ft-tag">Relive the TV, Movies, Ads, Games, Songs and Moments of the 90s!</p>' +
-      '<nav class="ft-links" aria-label="Footer"><a href="' + (l.about || 'about.html#about') + '">About</a><a href="' + (l.submit || 'about.html#submit') + '">Submit Playlist</a><a href="' + (l.guidelines || 'about.html#guidelines') + '">Community Guidelines</a><a href="' + (l.contact || 'about.html#contact') + '">Contact</a></nav></div>' +
+      '<nav class="ft-links" aria-label="Footer"><a href="' + (l.about || 'about.html#about') + '">About</a><a href="' + (l.submit || 'about.html#submit') + '">Submit Playlist</a><a href="' + (l.guidelines || 'about.html#guidelines') + '">Community Guidelines</a><a href="' + (l.contact || 'about.html#contact') + '">Contact</a><a href="' + (l.privacy || 'privacy.html') + '">Privacy</a></nav></div>' +
       '<div class="ft-art ft-art-r"><img class="ft-stack" src="assets/ui/vhs-stack.svg" alt="" width="190" height="167"><img class="ft-cube" src="assets/ui/rubik.svg" alt="" width="92" height="92"></div>' +
       '</footer>';
   }
